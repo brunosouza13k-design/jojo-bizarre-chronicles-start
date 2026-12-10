@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { createFileRoute } from "@tanstack/react-router";
 import { PhantomBloodMap } from "@/components/game/PhantomBloodMap";
 import { BattleTendency } from "@/components/game/BattleTendency";
+import { StardustCrusaders } from "@/components/game/StardustCrusaders";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/")({
   component: MainMenu,
 });
 
-type Phase = "menu" | "fading" | "loading" | "parts" | "intro" | "map" | "bt";
+type Phase = "menu" | "fading" | "loading" | "parts" | "intro" | "map" | "bt" | "sc";
 
 type JojoPart = {
   id: number;
@@ -150,6 +151,7 @@ function MainMenu() {
   const lockedHint = (id: number) =>
     showHint(`A PARTE ${id} está selada. Resolva o mistério da Parte ${id - 1} para libertá-la.`);
 
+  if (phase === "sc") return <StardustCrusaders onExit={() => setPhase("parts")} />;
   if (phase === "bt") return <BattleTendency onExit={() => setPhase("parts")} />;
   if (phase === "map") return <PhantomBloodMap onExit={() => setPhase("menu")} />;
 
@@ -207,7 +209,7 @@ function MainMenu() {
           <div className="jojo-rise grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2" style={{ animationDelay: "0.15s" }}>
             {PARTS.map((part) =>
               part.id <= unlocked ? (
-                <button key={part.id} type="button" className="jojo-part" onClick={part.id === 1 ? openIntro : part.id === 2 ? () => { playClick(); setPhase("bt"); } : () => showHint(`A PARTE ${part.id} foi libertada! Sua história chega em breve.`)}>
+                <button key={part.id} type="button" className="jojo-part" onClick={part.id === 1 ? openIntro : part.id === 2 ? () => { playClick(); setPhase("bt"); } : part.id === 3 ? () => { playClick(); setPhase("sc"); } : () => showHint(`A PARTE ${part.id} foi libertada! Sua história chega em breve.`)}>
                   <span className="jojo-part-num">Parte {part.id}</span>
                   <span className="jojo-part-name">{part.title}</span>
                   <span className="jojo-part-hero">

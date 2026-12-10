@@ -9,5 +9,5 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep Part 1 character movement, NPC conversations, and portrait overlays together in the existing canvas map; the other parts have no playable maps yet.
+- Keep each playable Part's movement, NPC conversations, and portrait overlays together in its own canvas component; Part 1 uses the existing mansion map and Part 3 uses the Stardust Crusaders campaign.
 - Render Jonathan from the four-frame transparent sprite sheet derived from the supplied reference; this preserves each facing direction without changing map collisions.
