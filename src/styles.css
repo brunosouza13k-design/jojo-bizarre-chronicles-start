@@ -339,11 +339,7 @@
   cursor: pointer;
   border-radius: 1rem;
   border: 2px solid var(--gold-deep);
-  background: linear-gradient(
-    180deg,
-    oklch(0.22 0.07 289 / 0.9),
-    oklch(0.13 0.045 292 / 0.95)
-  );
+  background: linear-gradient(180deg, oklch(0.22 0.07 289 / 0.9), oklch(0.13 0.045 292 / 0.95));
   color: var(--gold-bright);
   font-family: var(--font-menu);
   font-weight: 700;
@@ -595,7 +591,12 @@
   font-size: clamp(1.5rem, 6vw, 2.4rem);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  background: linear-gradient(180deg, var(--gold-bright) 10%, var(--gold) 50%, var(--gold-deep) 95%);
+  background: linear-gradient(
+    180deg,
+    var(--gold-bright) 10%,
+    var(--gold) 50%,
+    var(--gold-deep) 95%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -751,7 +752,12 @@
   font-size: clamp(1.8rem, 7vw, 3rem);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  background: linear-gradient(180deg, var(--gold-bright) 10%, var(--gold) 50%, var(--gold-deep) 95%);
+  background: linear-gradient(
+    180deg,
+    var(--gold-bright) 10%,
+    var(--gold) 50%,
+    var(--gold-deep) 95%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -790,70 +796,440 @@
 }
 
 /* ===== Mapa Parte 1 ===== */
-.pb-game { background: var(--void); width: 100%; touch-action: none; user-select: none; }
-.pb-hud { display: flex; align-items: center; gap: .5rem; width: 100%; max-width: 32rem; padding: .6rem .75rem; }
-.pb-objective { flex: 1; display: flex; flex-direction: column; font-family: "Cinzel", serif; font-size: .78rem; color: var(--gold-bright); line-height: 1.3; text-align: center; }
-.pb-part { font-size: .62rem; letter-spacing: .15em; color: var(--gold); opacity: .8; }
-.pb-done { color: var(--gold); text-decoration: line-through; }
-.pb-icon { width: 2.2rem; height: 2.2rem; border-radius: 999px; border: 1.5px solid var(--gold); color: var(--gold-bright); background: color-mix(in oklab, var(--void) 70%, transparent); }
-.pb-stage { position: relative; flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; align-items: center; padding: 0 .5rem; }
-.pb-canvas { height: 100%; max-width: 100%; aspect-ratio: 176 / 272; object-fit: contain; image-rendering: pixelated; border: 3px solid var(--gold-deep); border-radius: 6px; box-shadow: 0 0 30px color-mix(in oklab, var(--aura) 50%, transparent); }
-.pb-dialog { position: absolute; left: 50%; bottom: .75rem; transform: translateX(-50%); width: min(94%, 26rem); text-align: left; padding: .8rem 1rem 1.2rem; background: color-mix(in oklab, var(--void) 92%, transparent); border: 3px double var(--gold); border-radius: 8px; color: var(--dialog-ink); font-family: "Cinzel", serif; font-size: .9rem; line-height: 1.45; display: flex; flex-direction: column; gap: .35rem; }
-.pb-dialog-dio { padding-left: clamp(6.2rem, 28%, 8rem); min-height: 7.5rem; }
-.pb-dio-portrait { position: absolute; z-index: 2; pointer-events: none; left: max(3%, calc(50% - 13rem)); bottom: .75rem; height: clamp(7rem, 24vh, 11rem); width: clamp(6rem, 27%, 8rem); object-fit: contain; object-position: bottom left; opacity: 0; transform: translateY(10px); transition: opacity .38s ease, transform .38s ease; }
-.pb-dio-portrait-visible { opacity: 1; transform: translateY(0); }
-@media (prefers-reduced-motion: reduce) { .pb-dio-portrait { transition: none; } }
-.pb-dialog-name { color: var(--gold-bright); font-weight: 700; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; }
-.pb-dialog-next { position: absolute; right: .7rem; bottom: .3rem; color: var(--gold); animation: pb-bounce .7s infinite alternate; font-size: .7rem; }
-@keyframes pb-bounce { to { transform: translateY(3px); } }
-.pb-solved { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; text-align: center; background: color-mix(in oklab, var(--void) 85%, transparent); padding: 1.5rem; }
-.pb-solved-title { font-family: "Cinzel Decorative", serif; font-size: 1.8rem; font-weight: 900; color: var(--gold-bright); text-shadow: 2px 2px 0 #000; }
-.pb-solved-sub { font-family: "Cinzel", serif; color: var(--dialog-ink); }
-.pb-tbc { font-family: "Cinzel", serif; font-weight: 700; color: var(--gold); border: 2px solid var(--gold); padding: .2rem .8rem; transform: skewX(-10deg); }
-.pb-controls { width: 100%; max-width: 32rem; display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.5rem calc(1rem + env(safe-area-inset-bottom)); }
-.pb-stick { width: 7.5rem; height: 7.5rem; border-radius: 999px; border: 2px solid var(--gold-deep); background: radial-gradient(circle, color-mix(in oklab, var(--aura) 35%, transparent), color-mix(in oklab, var(--void) 80%, transparent)); display: flex; align-items: center; justify-content: center; touch-action: none; }
-.pb-knob { width: 3.2rem; height: 3.2rem; border-radius: 999px; background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-deep)); border: 2px solid #000; pointer-events: none; }
-.pb-interact { width: 7rem; height: 7rem; border-radius: 999px; border: 3px solid var(--gold-deep); font-family: "Cinzel", serif; font-weight: 700; font-size: .8rem; color: var(--gold); opacity: .5; background: color-mix(in oklab, var(--void) 80%, transparent); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .2rem; }
-.pb-interact:not(:disabled) { opacity: 1; }
-.pb-interact small { font-size: .6rem; color: var(--foreground); font-weight: 400; }
-.pb-interact-on { color: var(--void); background: radial-gradient(circle, var(--gold-bright), var(--gold)); animation: pb-blink .8s ease-in-out infinite; }
-@keyframes pb-blink { 50% { box-shadow: 0 0 28px var(--gold-bright); transform: scale(1.06); } }
+.pb-game {
+  background: var(--void);
+  width: 100%;
+  touch-action: none;
+  user-select: none;
+}
+.pb-hud {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 32rem;
+  padding: 0.6rem 0.75rem;
+}
+.pb-objective {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-family: "Cinzel", serif;
+  font-size: 0.78rem;
+  color: var(--gold-bright);
+  line-height: 1.3;
+  text-align: center;
+}
+.pb-part {
+  font-size: 0.62rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  opacity: 0.8;
+}
+.pb-done {
+  color: var(--gold);
+  text-decoration: line-through;
+}
+.pb-icon {
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--gold);
+  color: var(--gold-bright);
+  background: color-mix(in oklab, var(--void) 70%, transparent);
+}
+.pb-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 0.5rem;
+}
+.pb-canvas {
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 176 / 272;
+  object-fit: contain;
+  image-rendering: pixelated;
+  border: 3px solid var(--gold-deep);
+  border-radius: 6px;
+  box-shadow: 0 0 30px color-mix(in oklab, var(--aura) 50%, transparent);
+}
+.pb-dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 0.75rem;
+  transform: translateX(-50%);
+  width: min(94%, 26rem);
+  text-align: left;
+  padding: 0.8rem 1rem 1.2rem;
+  background: color-mix(in oklab, var(--void) 92%, transparent);
+  border: 3px double var(--gold);
+  border-radius: 8px;
+  color: var(--dialog-ink);
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.pb-dialog-dio {
+  padding-left: clamp(6.2rem, 28%, 8rem);
+  min-height: 7.5rem;
+}
+.pb-dio-portrait {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  left: max(3%, calc(50% - 13rem));
+  bottom: 0.75rem;
+  height: clamp(7rem, 24vh, 11rem);
+  width: clamp(6rem, 27%, 8rem);
+  object-fit: contain;
+  object-position: bottom left;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.38s ease,
+    transform 0.38s ease;
+}
+.pb-dio-portrait-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .pb-dio-portrait {
+    transition: none;
+  }
+}
+.pb-dialog-name {
+  color: var(--gold-bright);
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pb-dialog-next {
+  position: absolute;
+  right: 0.7rem;
+  bottom: 0.3rem;
+  color: var(--gold);
+  animation: pb-bounce 0.7s infinite alternate;
+  font-size: 0.7rem;
+}
+@keyframes pb-bounce {
+  to {
+    transform: translateY(3px);
+  }
+}
+.pb-solved {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-align: center;
+  background: color-mix(in oklab, var(--void) 85%, transparent);
+  padding: 1.5rem;
+}
+.pb-solved-title {
+  font-family: "Cinzel Decorative", serif;
+  font-size: 1.8rem;
+  font-weight: 900;
+  color: var(--gold-bright);
+  text-shadow: 2px 2px 0 #000;
+}
+.pb-solved-sub {
+  font-family: "Cinzel", serif;
+  color: var(--dialog-ink);
+}
+.pb-tbc {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  padding: 0.2rem 0.8rem;
+  transform: skewX(-10deg);
+}
+.pb-controls {
+  width: 100%;
+  max-width: 32rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.5rem calc(1rem + env(safe-area-inset-bottom));
+}
+.pb-stick {
+  width: 7.5rem;
+  height: 7.5rem;
+  border-radius: 999px;
+  border: 2px solid var(--gold-deep);
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--aura) 35%, transparent),
+    color-mix(in oklab, var(--void) 80%, transparent)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+}
+.pb-knob {
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, var(--gold-bright), var(--gold-deep));
+  border: 2px solid #000;
+  pointer-events: none;
+}
+.pb-interact {
+  width: 7rem;
+  height: 7rem;
+  border-radius: 999px;
+  border: 3px solid var(--gold-deep);
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--gold);
+  opacity: 0.5;
+  background: color-mix(in oklab, var(--void) 80%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+}
+.pb-interact:not(:disabled) {
+  opacity: 1;
+}
+.pb-interact small {
+  font-size: 0.6rem;
+  color: var(--foreground);
+  font-weight: 400;
+}
+.pb-interact-on {
+  color: var(--void);
+  background: radial-gradient(circle, var(--gold-bright), var(--gold));
+  animation: pb-blink 0.8s ease-in-out infinite;
+}
+@keyframes pb-blink {
+  50% {
+    box-shadow: 0 0 28px var(--gold-bright);
+    transform: scale(1.06);
+  }
+}
 
 /* Parte 2 — Battle Tendency */
-.bt-hp { color: var(--gold-bright); letter-spacing: .1em; font-size: .8rem; }
-.bt-spacer { visibility: hidden; }
-.bt-prologue { gap: 1.4rem; }
-.bt-prologue-text { font-family: "Cinzel", serif; color: var(--dialog-ink); font-size: 1rem; line-height: 1.6; max-width: 22rem; min-height: 10rem; }
-.bt-caret { color: var(--gold); animation: pb-blink .8s infinite; }
-.bt-card-title { font-size: 1.4rem; }
-.bt-bluff { gap: .45rem; }
-.bt-bluff-ask { color: var(--gold); font-style: italic; font-size: .8rem; }
-.bt-option { text-align: left; padding: .45rem .6rem; border: 1.5px solid var(--gold-deep); border-radius: 6px; color: var(--dialog-ink); font-size: .8rem; background: color-mix(in oklab, var(--aura) 25%, transparent); }
-.bt-option:hover, .bt-option:focus-visible { border-color: var(--gold-bright); color: var(--gold-bright); }
-.bt-final { font-size: .7rem; text-align: center; padding: .5rem; }
-.bt-lock { position: relative; width: 5rem; height: 5rem; font-size: 3.4rem; }
-.bt-lock-half { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; animation: bt-shake .6s ease-in-out 2; }
-.bt-lock-l { clip-path: inset(0 50% 0 0); animation: bt-shake .6s 2, bt-split-l .7s 1.2s forwards; }
-.bt-lock-r { clip-path: inset(0 0 0 50%); animation: bt-shake .6s 2, bt-split-r .7s 1.2s forwards; }
-.bt-lock-burst { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: "Cinzel Decorative", serif; font-weight: 900; font-size: 1.6rem; color: var(--gold-bright); text-shadow: 2px 2px 0 #000; opacity: 0; animation: bt-burst .8s 1.3s forwards; }
-@keyframes bt-shake { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
-@keyframes bt-split-l { to { transform: translate(-2.2rem, 1.5rem) rotate(-40deg); opacity: 0; } }
-@keyframes bt-split-r { to { transform: translate(2.2rem, 1.5rem) rotate(40deg); opacity: 0; } }
-@keyframes bt-burst { 0% { opacity: 0; transform: scale(.3); } 60% { opacity: 1; transform: scale(1.3); } 100% { opacity: 1; transform: scale(1); } }
+.bt-hp {
+  color: var(--gold-bright);
+  letter-spacing: 0.1em;
+  font-size: 0.8rem;
+}
+.bt-spacer {
+  visibility: hidden;
+}
+.bt-prologue {
+  gap: 1.4rem;
+}
+.bt-prologue-text {
+  font-family: "Cinzel", serif;
+  color: var(--dialog-ink);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 22rem;
+  min-height: 10rem;
+}
+.bt-caret {
+  color: var(--gold);
+  animation: pb-blink 0.8s infinite;
+}
+.bt-card-title {
+  font-size: 1.4rem;
+}
+.bt-bluff {
+  gap: 0.45rem;
+}
+.bt-bluff-ask {
+  color: var(--gold);
+  font-style: italic;
+  font-size: 0.8rem;
+}
+.bt-option {
+  text-align: left;
+  padding: 0.45rem 0.6rem;
+  border: 1.5px solid var(--gold-deep);
+  border-radius: 6px;
+  color: var(--dialog-ink);
+  font-size: 0.8rem;
+  background: color-mix(in oklab, var(--aura) 25%, transparent);
+}
+.bt-option:hover,
+.bt-option:focus-visible {
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+.bt-final {
+  font-size: 0.7rem;
+  text-align: center;
+  padding: 0.5rem;
+}
+.bt-lock {
+  position: relative;
+  width: 5rem;
+  height: 5rem;
+  font-size: 3.4rem;
+}
+.bt-lock-half {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bt-shake 0.6s ease-in-out 2;
+}
+.bt-lock-l {
+  clip-path: inset(0 50% 0 0);
+  animation:
+    bt-shake 0.6s 2,
+    bt-split-l 0.7s 1.2s forwards;
+}
+.bt-lock-r {
+  clip-path: inset(0 0 0 50%);
+  animation:
+    bt-shake 0.6s 2,
+    bt-split-r 0.7s 1.2s forwards;
+}
+.bt-lock-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  color: var(--gold-bright);
+  text-shadow: 2px 2px 0 #000;
+  opacity: 0;
+  animation: bt-burst 0.8s 1.3s forwards;
+}
+@keyframes bt-shake {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  75% {
+    transform: rotate(12deg);
+  }
+}
+@keyframes bt-split-l {
+  to {
+    transform: translate(-2.2rem, 1.5rem) rotate(-40deg);
+    opacity: 0;
+  }
+}
+@keyframes bt-split-r {
+  to {
+    transform: translate(2.2rem, 1.5rem) rotate(40deg);
+    opacity: 0;
+  }
+}
+@keyframes bt-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
 
 /* Parte 3 — Stardust Crusaders */
-.sc-prologue { gap: .75rem; }
-.sc-title { max-width: 18rem; font-size: clamp(1.25rem, 6vw, 1.75rem); line-height: 1.15; }
-.sc-route { max-width: 18rem; color: var(--gold); font-family: var(--font-menu); font-size: .55rem; line-height: 1.5; letter-spacing: .09em; }
-.sc-prologue .bt-prologue-text { min-height: 8.5rem; font-size: .85rem; line-height: 1.5; }
-.sc-resume { color: var(--gold); font-family: var(--font-menu); font-size: .68rem; text-decoration: underline; text-underline-offset: .25rem; }
-.sc-controls { position: relative; }
-.sc-world { position: absolute; right: 1.5rem; bottom: 7.6rem; min-width: 6.5rem; padding: .45rem .6rem; border: 2px solid var(--gold-deep); border-radius: .55rem; background: var(--void-2); color: var(--gold); font-family: var(--font-menu); font-size: .63rem; font-weight: 900; letter-spacing: .08em; opacity: .55; }
-.sc-world small { display: block; margin-top: .15rem; font-size: .5rem; }
-.sc-world-ready { opacity: 1; border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 20px color-mix(in oklab, var(--gold) 45%, transparent); animation: pb-blink .8s ease-in-out infinite; }
+.sc-prologue {
+  gap: 0.75rem;
+}
+.sc-title {
+  max-width: 18rem;
+  font-size: clamp(1.25rem, 6vw, 1.75rem);
+  line-height: 1.15;
+}
+.sc-route {
+  max-width: 18rem;
+  color: var(--gold);
+  font-family: var(--font-menu);
+  font-size: 0.55rem;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+}
+.sc-prologue .bt-prologue-text {
+  min-height: 8.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.sc-resume {
+  color: var(--gold);
+  font-family: var(--font-menu);
+  font-size: 0.68rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+}
+.sc-controls {
+  position: relative;
+}
+.sc-world {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 7.6rem;
+  min-width: 6.5rem;
+  padding: 0.45rem 0.6rem;
+  border: 2px solid var(--gold-deep);
+  border-radius: 0.55rem;
+  background: var(--void-2);
+  color: var(--gold);
+  font-family: var(--font-menu);
+  font-size: 0.63rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+.sc-world small {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.5rem;
+}
+.sc-world-ready {
+  opacity: 1;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+  box-shadow: 0 0 20px color-mix(in oklab, var(--gold) 45%, transparent);
+  animation: pb-blink 0.8s ease-in-out infinite;
+}
 @media (max-height: 700px) {
-  .sc-prologue { gap: .45rem; }
-  .sc-prologue .bt-prologue-text { min-height: 6rem; font-size: .76rem; }
-  .sc-route { display: none; }
-  .sc-world { bottom: 6.7rem; }
+  .sc-prologue {
+    gap: 0.45rem;
+  }
+  .sc-prologue .bt-prologue-text {
+    min-height: 6rem;
+    font-size: 0.76rem;
+  }
+  .sc-route {
+    display: none;
+  }
+  .sc-world {
+    bottom: 6.7rem;
+  }
 }

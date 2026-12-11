@@ -206,10 +206,35 @@ function MainMenu() {
             </p>
           </header>
 
-          <div className="jojo-rise grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2" style={{ animationDelay: "0.15s" }}>
+          <div
+            className="jojo-rise grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-2"
+            style={{ animationDelay: "0.15s" }}
+          >
             {PARTS.map((part) =>
               part.id <= unlocked ? (
-                <button key={part.id} type="button" className="jojo-part" onClick={part.id === 1 ? openIntro : part.id === 2 ? () => { playClick(); setPhase("bt"); } : part.id === 3 ? () => { playClick(); setPhase("sc"); } : () => showHint(`A PARTE ${part.id} foi libertada! Sua história chega em breve.`)}>
+                <button
+                  key={part.id}
+                  type="button"
+                  className="jojo-part"
+                  onClick={
+                    part.id === 1
+                      ? openIntro
+                      : part.id === 2
+                        ? () => {
+                            playClick();
+                            setPhase("bt");
+                          }
+                        : part.id === 3
+                          ? () => {
+                              playClick();
+                              setPhase("sc");
+                            }
+                          : () =>
+                              showHint(
+                                `A PARTE ${part.id} foi libertada! Sua história chega em breve.`,
+                              )
+                  }
+                >
                   <span className="jojo-part-num">Parte {part.id}</span>
                   <span className="jojo-part-name">{part.title}</span>
                   <span className="jojo-part-hero">
@@ -261,8 +286,8 @@ function MainMenu() {
             </p>
             <p>
               Quando uma misteriosa <strong>Máscara de Pedra</strong> revela um poder sombrio e Dio
-              abandona sua humanidade, Jonathan precisa dominar a energia vital <strong>Hamon</strong>{" "}
-              para enfrentar o mal que ameaça tudo o que ama.
+              abandona sua humanidade, Jonathan precisa dominar a energia vital{" "}
+              <strong>Hamon</strong> para enfrentar o mal que ameaça tudo o que ama.
             </p>
             <p className="jojo-intro-quote">「 O Destino dos Joestar começa aqui. 」</p>
           </div>
