@@ -6,3 +6,4 @@
 - [x] Melhorar a legibilidade da fala e conferir a conversa/saída de Dio no celular.
 - [x] Parte 2 completa: prólogo, Pilar de Óleo, Esidisi, Whamuu, Kars, Vulcão, cinemática e desbloqueio da Parte 3.
 - [x] Parte 3 completa: jornada até o Cairo, Star Platinum, inimigos clássicos, confronto com DIO e desbloqueio da Parte 4.
+- [ ] Parte 4 completa: Morioh, Crazy Diamond, inimigos clássicos, confronto com Kira e desbloqueio da Parte 5.
